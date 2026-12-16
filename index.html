@@ -34,11 +34,11 @@
   .btn:active { transform:scale(.97); }
   .btn.ghost { background:transparent; color:#b9cdf5; border:2px solid #33507e; box-shadow:none;
     font-size:clamp(12px,1.8vw,17px); padding:.6em 1.8em; }
-  #hud { position:absolute; top:0; left:0; right:0; z-index:4; display:flex; flex-wrap:wrap;
-    justify-content:space-between; align-items:flex-start; padding:1.6% 2.4%; pointer-events:none;
+  #hud { position:absolute; top:0; left:0; right:0; z-index:4; display:flex; flex-wrap:nowrap;
+    justify-content:space-between; align-items:stretch; gap:2%; padding:1.6% 2.4%; pointer-events:none;
     font-weight:800; letter-spacing:.06em; }
   .hudbox { background:rgba(8,14,34,.62); border:1px solid rgba(90,150,255,.35); border-radius:12px;
-    padding:.35em .8em; font-size:clamp(12px,2vw,20px); min-width:6.2em; text-align:center; }
+    padding:.35em .8em; font-size:clamp(12px,2vw,20px); flex:1 1 0; min-width:0; text-align:center; }
   .hudbox small { display:block; font-size:.55em; color:#8fb0e8; letter-spacing:.22em; font-weight:700; }
   #hudTime.warn { color:#ff5d5d; border-color:#ff5d5d; animation:pulse .5s infinite alternate; }
   @keyframes pulse { from{transform:scale(1)} to{transform:scale(1.07)} }
@@ -65,9 +65,9 @@
     letter-spacing:.14em; text-transform:uppercase; width:11em; outline:none; }
   #nameInput:focus { border-color:#37e0ff; }
   .foot { margin-top:1em; font-size:clamp(10px,1.5vw,14px); color:#7d97c4; letter-spacing:.05em; }
-  #pauseBtn { position:absolute; right:2.2%; bottom:5.5%; z-index:6; width:44px; height:44px;
-    border-radius:50%; border:1px solid rgba(90,150,255,.5); background:rgba(8,14,34,.7);
-    color:#cfe2ff; font-size:17px; cursor:pointer; }
+  #pauseBtn { flex:0 0 44px; width:44px; min-height:44px; z-index:6; pointer-events:auto;
+    border-radius:12px; border:1px solid rgba(90,150,255,.5); background:rgba(8,14,34,.7);
+    color:#cfe2ff; font-size:15px; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -80,9 +80,9 @@
       <div class="hudbox" id="hudTimeBox"><small>TIME</small><span id="hudTime">60</span></div>
       <div class="hudbox"><small>COMBO</small><span id="hudCombo">×1</span></div>
       <div class="hudbox"><small>LEVEL</small><span id="hudLevel">1</span></div>
+      <button id="pauseBtn" class="hidden" title="Pause (P)" aria-label="Pause">❚❚</button>
     </div>
     <div id="comboBar" class="hidden"><div id="comboFill"></div></div>
-    <button id="pauseBtn" class="hidden" title="Pause (P)">❚❚</button>
 
     <div id="menu" class="overlay">
       <h1 class="logo">LIGHTPOINT<br>REACTION</h1>
